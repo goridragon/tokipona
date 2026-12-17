@@ -1,0 +1,5 @@
+sitelen.otf is the unmodified nasin nanpa 4.0.2 UCSUR font by jan Itan.
+Source: https://github.com/etbcor/nasin-nanpa/blob/n4.0.2/versions/nasin-nanpa-4.0.2-UCSUR.otf
+Git blob: c843af652cb023876eed854a4dbf9de5cc93dd62
+License: MIT, bundled in sitelen-LICENSE.txt.
+Character chart: https://www.kreativekorp.com/ucsur/charts/sitelen.html

@@ -1,0 +1,3 @@
+:HL["/tokipona/_next/static/css/44eceb77ac47fd35.css","style"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"gtfcgvd7P_-uc6GGwx6j6","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
