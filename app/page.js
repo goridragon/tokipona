@@ -2,11 +2,14 @@
 
 import { useRef, useState } from "react";
 import { search, suggest, translate, valid } from "../language.mjs";
+import Practice from "./Practice";
 import "./styles.css";
+import "./practice.css";
 
 const initial = "Quiero tomar agua";
-const examples = ["Hola", "Ella come fruta", "Yo no duermo", "Te quiero", "Soy feliz"];
-const views = ["Traductor", "Diccionario", "Editor"];
+const examples = ["Hola", "Ella come fruta", "Yo no duermo", "Te quiero", "Soy feliz",
+  "¿Comes fruta?", "Ayer comí pan", "Mañana beberé agua", "Como pan y bebo agua"];
+const views = ["Traductor", "Diccionario", "Editor", "Aprender"];
 
 function Sun({ className }) {
   return <svg className={className} viewBox="0 0 160 160" aria-hidden="true" fill="none">
@@ -94,7 +97,7 @@ export default function Home() {
 
     <section className="workspace" aria-labelledby="view-title">
       <div className="workspace-title"><span className="index">0{view + 1}</span><h2 id="view-title">{views[view]}</h2>
-        <span className="workspace-note">{["ESPAÑOL → TOKI PONA", "120 PALABRAS", "ESCRITURA LIBRE"][view]}</span></div>
+        <span className="workspace-note">{["ESPAÑOL → TOKI PONA", "120 PALABRAS", "ESCRITURA LIBRE", "CUADERNO DE PRÁCTICA"][view]}</span></div>
       {view === 0 && <>
         <div className="translation">
           <form className="source" onSubmit={(event) => { event.preventDefault(); setSubmitted(source); }}>
@@ -135,6 +138,7 @@ export default function Home() {
           catch { setNotice("No pude copiarlo. Seleccioná el texto y copialo desde tu dispositivo."); }
         }}>Copiar texto</button>
       </div>}
+      <Practice hidden={view !== 3} />
     </section>
     <footer><strong lang="tok">toki pona</strong><span>Hecho para aprender, sin servicios externos.</span></footer>
   </main>;

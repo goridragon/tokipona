@@ -5,8 +5,8 @@ S1 “dale con eso a demas de esto” — “cz-shortcut-listen="true"” hydrat
 S2 “Ampliar las reglas locales (recomendado)” — “preguntas, tiempos y contexto limitado”.
 S3 “Cursos interactivos” — “Pruebas” — “Juegos” — “Sitelen pona”.
 ## Tasks
-T1 S1 inline: address extension hydration | active | commit pending
-T2 S2-S3 workers: expand local translations and learning activities | pending | commit pending
+T1 S1 inline: address extension hydration | done | 6cccc21
+T2 S2-S3 workers: expand local translations and learning activities | active | commit pending
 ## Log
 L1 dale con eso a demas de esto ## Error Type
 Console Error

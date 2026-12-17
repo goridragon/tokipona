@@ -1,0 +1,36 @@
+.masthead nav, .practice-nav { max-width: 100%; flex-wrap: wrap; }
+.practice-nav { width: max-content; border-radius: 18px; }
+.practice-nav button, .practice .pill { min-height: 44px; }
+.practice h3 { margin: 24px 0 6px; font: bold 1.6rem/1.15 var(--serif); }
+.practice h4 { margin: 0; color: var(--teal); font: bold 1.24rem/1.2 var(--serif); }
+.practice p { margin: 8px 0; }
+.practice-grid, .practice-gallery { display: grid; gap: 12px; margin: 14px 0 0; }
+.practice-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+.practice-card, .practice-gallery > div { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 8px; }
+.practice-card { background: var(--paper); }
+.practice fieldset { min-inline-size: 0; margin: 12px 0 0; padding: 0; border: 0; }
+.practice legend { padding: 0; font-weight: 700; }
+.practice-option { display: flex; align-items: center; gap: 8px; min-height: 34px; width: fit-content; cursor: pointer; }
+.practice-option input { flex: none; width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--teal); }
+.practice-status { min-height: 1.5em; }
+.practice .pill { background: #fffdf6; }
+.practice .pill:hover:not([aria-disabled="true"], [aria-pressed="true"]) { background: #f8e4a8; }
+.practice .pill[aria-pressed="true"] { background: var(--teal); color: white; border-color: var(--teal); }
+.practice .pill[aria-disabled="true"] { opacity: .65; cursor: default; }
+.practice-check { color: var(--teal); }
+.practice-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.practice-pairs > div { display: flex; flex-direction: column; gap: 8px; }
+.practice-pairs .pill { display: grid; place-content: center; place-items: center; min-height: 56px; }
+.practice-tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.practice-tiles .action { margin: 0; }
+.practice-answer { border: 1px dashed var(--line); border-radius: 8px; padding: 9px 12px; background: #fffdf6; }
+.practice-gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); margin-bottom: 14px; }
+.practice-gallery > div { text-align: center; }
+.practice-gallery dt { display: grid; justify-items: center; gap: 3px; color: var(--teal); }
+.practice-gallery dd { margin: 0; color: var(--muted); font-size: .9rem; }
+.practice-glyph { width: 42px; height: 42px; }
+.practice-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 420px) {
+  .masthead nav, .practice-nav { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 18px; }
+  .masthead nav button { min-height: 44px; }
+}

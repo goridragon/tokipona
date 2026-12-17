@@ -1,0 +1,76 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Toki</title><style>:root { color-scheme: light; --paper: #fbf6e9; --ink: #20322b; --muted: #516158; --line: #dcd7c7; --teal: #076759; --sun: #f9cb46; --serif: Georgia, 'Times New Roman', serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+:focus-visible { outline: 3px solid #087d68; outline-offset: 3px; }
+.book { width: min(1080px, calc(100% - 48px)); margin: auto; }
+.masthead, footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; }
+.masthead, footer { border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 9px; font: bold 1.55rem var(--serif); white-space: nowrap; }
+.brand-mark { width: 35px; }
+nav { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 99px; }
+nav button, .pill { border: 0; border-radius: 99px; background: transparent; padding: 8px 14px; font-size: .875rem; font-weight: 650; }
+nav button:hover, .pill:hover { background: #f8e4a8; }
+nav button[aria-current] { background: var(--teal); color: white; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: clamp(40px, 7vw, 82px) 0 clamp(35px, 5.5vw, 65px); }
+.eyebrow, .workspace-note, .field-label, .strip h3, .index { font: 750 .72rem/1.4 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 13px; color: var(--teal); }
+.eyebrow span { width: 9px; height: 9px; background: var(--sun); border: 1px solid #8e6a09; border-radius: 50%; }
+h1 { margin: 0; font: 500 clamp(2.85rem, 7.7vw, 6.5rem)/.99 var(--serif); letter-spacing: -.07em; }
+h1 em { color: var(--teal); }
+.intro p:last-child { max-width: 46ch; margin: 19px 0 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); }
+.stamp { display: grid; place-items: center; gap: 8px; margin: 0 15px 0 0; transform: rotate(7deg); }
+.hero-sun { width: clamp(95px, 16vw, 165px); overflow: visible; }
+.stamp figcaption { color: var(--teal); font: italic 1rem var(--serif); }
+.stamp span { padding: 0 3px; }
+.workspace { border: 1px solid var(--line); background: #fffdf6; border-radius: 18px; box-shadow: 0 5px 0 #eae3d2; }
+.workspace-title { display: flex; align-items: center; gap: 11px; padding: 16px 24px; border-bottom: 1px solid var(--line); }
+.workspace-title h2 { margin: 0; font: bold 1.65rem/1.1 var(--serif); }
+.index { background: var(--sun); border-radius: 99px; padding: 4px 8px; }
+.workspace-note { margin-inline-start: auto; color: var(--muted); text-align: right; }
+.translation { display: grid; grid-template-columns: 1fr 1fr; }
+.translation > *, .work-body { min-width: 0; padding: 22px 24px; }
+.source, .result { display: flex; flex-direction: column; align-items: flex-start; }
+.field-label { display: block; margin: 0 0 12px; color: var(--teal); }
+textarea, input { width: 100%; border-radius: 8px; border: 1px solid var(--line); background: #fffefa; padding: 10px 12px; }
+textarea { display: block; resize: vertical; }
+.source textarea { min-height: 88px; font: 1.35rem/1.35 var(--serif); }
+.result { background: #e8f2e9; border-left: 1px solid #d9e5d7; }
+.result > div { width: 100%; flex: 1; }
+.translated { margin: 5px 0 18px; overflow-wrap: anywhere; color: var(--teal); font: italic 1.95rem/1.16 var(--serif); }
+.action, .open { min-height: 40px; border-radius: 99px; padding: 8px 15px; font-size: .87rem; font-weight: 700; }
+.action { margin-top: 14px; background: var(--teal); color: #fff; border: 1px solid var(--teal); }
+.action:hover:not(:disabled) { background: #034d42; }
+.open { border: 1px solid #a6c4b6; background: #f6fbf5; color: var(--teal); }
+.open:hover { border-color: var(--teal); }
+.action span, .open span { margin-left: 4px; }
+.strip { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; padding: 13px 24px; border-top: 1px solid var(--line); }
+.strip h3 { margin: 0 5px 0 0; color: var(--muted); }
+.pill { border: 1px solid var(--line); background: var(--paper); padding: 5px 11px; }
+.breakdown > span { border-radius: 5px; background: #f6f0e0; padding: 4px 8px; font-size: .85rem; }
+.breakdown strong { color: var(--teal); }
+.feedback { margin: 8px 0; color: var(--muted); font-size: .9rem; }
+.entries { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: 10px; margin: 16px 0 0; }
+.entries div { padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; }
+.entries dt { font: bold 1.25rem var(--serif); color: var(--teal); }
+.entries dd { margin: 3px 0 0; color: var(--muted); }
+#editor { min-height: 170px; margin-top: 12px; }
+.suggestions { padding: 5px 0; border: 0; }
+footer { margin-top: 26px; border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted); font-size: .8rem; }
+footer strong { color: var(--teal); font: bold 1rem var(--serif); }
+@media (max-width: 640px) {
+  .book { width: calc(100% - 30px); }
+  .masthead { flex-wrap: wrap; }
+  .intro { gap: 8px; }
+  .stamp { margin-right: 2px; }
+  .hero-sun { width: clamp(65px, 17vw, 95px); }
+  .translation { grid-template-columns: 1fr; }
+  .result { border-left: 0; border-top: 1px solid #d9e5d7; min-height: 138px; }
+  .translation > *, .work-body, .workspace-title, .strip { padding-inline: 15px; }
+  .suggestions { padding-inline: 0; }
+  .workspace-note { font-size: .62rem; }
+}
+
+body{width:1440px;padding:48px}section{padding:24px;margin:24px 0}</style><main class="book"><h1>Aprendé <em>toki pona.</em></h1><section class="workspace"><h2>Cuaderno de idiomas</h2><div class="strip"><span><b style="display:block;background:#fbf6e9;height:48px"></b>--paper · #fbf6e9</span><span><b style="display:block;background:#20322b;height:48px"></b>--ink · #20322b</span><span><b style="display:block;background:#516158;height:48px"></b>--muted · #516158</span><span><b style="display:block;background:#dcd7c7;height:48px"></b>--line · #dcd7c7</span><span><b style="display:block;background:#076759;height:48px"></b>--teal · #076759</span><span><b style="display:block;background:#f9cb46;height:48px"></b>--sun · #f9cb46</span></div><p>Espacios: 4 / 12 / 24 px · Radios: 8 / 18 / 99 px · Sombra: 0 5px 0 #eae3d2 · Sin animación</p><button class="action">Traducir</button> <button class="pill">Hola</button></section></main></html>
