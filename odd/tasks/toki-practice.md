@@ -6,7 +6,7 @@ S2 “Ampliar las reglas locales (recomendado)” — “preguntas, tiempos y co
 S3 “Cursos interactivos” — “Pruebas” — “Juegos” — “Sitelen pona”.
 ## Tasks
 T1 S1 inline: address extension hydration | done | 6cccc21
-T2 S2-S3 workers: expand local translations and learning activities | active | commit pending
+T2 S2-S3 workers: expand local translations and learning activities | done | b57b31a, b692836
 ## Log
 L1 dale con eso a demas de esto ## Error Type
 Console Error
@@ -60,3 +60,4 @@ https://react.dev/link/hydration-mismatch
 
 Next.js version: 16.5.3 (Turbopack)
 L2 Ampliar las reglas locales (recomendado)
+L3 Verified in Chromium: body attribute warning reproduced before fix, suppressed on body only; main still reports mismatches. Desktop and mobile activities, drafts and translation passed. npm test 13/13; production build passed.
