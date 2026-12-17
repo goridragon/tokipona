@@ -4,5 +4,10 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-  return <html lang="es"><body>{children}</body></html>;
+  return (
+    <html lang="es">
+      {/* Extensions can attach attributes such as cz-shortcut-listen before hydration. */}
+      <body suppressHydrationWarning>{children}</body>
+    </html>
+  );
 }
