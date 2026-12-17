@@ -146,60 +146,52 @@ const subjects = new Map(Object.entries({
 const subjectText = ['mi', 'sina', 'ona li', 'mi mute li', 'sina mute li', 'ona mute li'];
 const objects = [
   ['telo', 'agua|el agua'], ['kili', 'fruta|la fruta|frutas|las frutas'], ['pan', 'pan|el pan'],
-  ['lipu', 'libro|el libro|libros|los libros|papel|el papel'], ['soweli', 'perro|el perro|al perro|gato|el gato|al gato'],
+  ['lipu', 'libro|el libro|un libro|libros|los libros|papel|el papel'], ['soweli', 'perro|el perro|al perro|gato|el gato|al gato'],
   ['tomo', 'casa|la casa'], ['suno', 'sol|el sol'], ['jan', 'gente|la gente'],
 ];
 const food = ['kili', 'pan'];
-const verbs = [
-  ['moku', 'comer', 'como comes come comemos coméis comen', food, true],
-  ['moku', 'beber', 'bebo bebes bebe bebemos bebéis beben', ['telo'], true],
-  ['moku', 'tomar', 'tomo tomas toma tomamos tomáis toman', ['telo'], false],
-  ['lape', 'dormir', 'duermo duermes duerme dormimos dormís duermen', [], true],
-  ['lukin', 'ver', 'veo ves ve vemos veis ven', null, false],
-  ['lukin', 'mirar', 'miro miras mira miramos miráis miran', null, false],
-  ['lukin', 'leer', 'leo lees lee leemos leéis leen', ['lipu'], true],
-  ['jo', 'tener', 'tengo tienes tiene tenemos tenéis tienen', null, false],
-  ['pali', 'trabajar', 'trabajo trabajas trabaja trabajamos trabajáis trabajan', [], true],
+const days = new Map([['hoy', [0, 'ni']], ['ayer', [1, 'pini']], ['mañana', [2, 'kama']]]);
+const conjugate = (infinitive, present, past, stem = infinitive) => [
+  present.split(' '), past.split(' '), 'é ás á emos éis án'.split(' ').map((ending) => stem + ending),
 ];
-const desire = 'quiero quieres quiere queremos queréis quieren'.split(' ');
+const verbs = [
+  ['moku', 'comer', food, true, 'como comes come comemos coméis comen', 'comí comiste comió comimos comisteis comieron'],
+  ['moku', 'beber', ['telo'], true, 'bebo bebes bebe bebemos bebéis beben', 'bebí bebiste bebió bebimos bebisteis bebieron'],
+  ['moku', 'tomar', ['telo'], false, 'tomo tomas toma tomamos tomáis toman', 'tomé tomaste tomó tomamos tomasteis tomaron'],
+  ['lape', 'dormir', [], true, 'duermo duermes duerme dormimos dormís duermen', 'dormí dormiste durmió dormimos dormisteis durmieron'],
+  ['lukin', 'ver', null, false, 'veo ves ve vemos veis ven', 'vi viste vio vimos visteis vieron'],
+  ['lukin', 'mirar', null, false, 'miro miras mira miramos miráis miran', 'miré miraste miró miramos mirasteis miraron'],
+  ['lukin', 'leer', ['lipu'], true, 'leo lees lee leemos leéis leen', 'leí leíste leyó leímos leísteis leyeron'],
+  ['jo', 'tener', null, false, 'tengo tienes tiene tenemos tenéis tienen', 'tuve tuviste tuvo tuvimos tuvisteis tuvieron', 'tendr'],
+  ['pali', 'trabajar', [], true, 'trabajo trabajas trabaja trabajamos trabajáis trabajan', 'trabajé trabajaste trabajó trabajamos trabajasteis trabajaron'],
+].map(([predicate, infinitive, allowed, optional, ...forms]) =>
+  [predicate, infinitive, allowed, optional, conjugate(infinitive, ...forms)]);
+const desire = conjugate('querer', 'quiero quieres quiere queremos queréis quieren', 'quise quisiste quiso quisimos quisisteis quisieron', 'querr');
 const copulas = ['soy eres es somos sois son', 'estoy estás está estamos estáis están'].map((forms) => forms.split(' '));
 const states = new Map([['feliz', 'pilin pona'], ['felices', 'pilin pona'], ['triste', 'pilin ike'], ['tristes', 'pilin ike']]);
 
-export function translate(text) {
-  const source = text.normalize('NFC').toLowerCase().trim().replace(/\s+/gu, ' ');
-  if (!/^(?:¡[\p{L} ]+!|[\p{L} ]+[.!]?)$/u.test(source)) return null;
-  const sentence = source.replace(/^¡|[.!]$/gu, '').trim();
-  if (phrases.has(sentence)) return phrases.get(sentence);
-
-  const tokens = sentence.split(' ');
-  const first = tokens[0];
-  const person = subjects.get(first);
-  if (person !== undefined) tokens.shift();
+function parsePredicate(tokens, person, tense) {
   const negative = tokens[0] === 'no';
   if (negative) tokens.shift();
   const [verb, ...rest] = tokens;
-  // Without an explicit subject, only use unambiguous first- and second-person forms.
+  // Without a written or shared subject, infer only first and second person.
   const matches = (forms) => person === undefined ? [0, 1, 3, 4].includes(forms.indexOf(verb)) : forms[person] === verb;
-  const subject = (forms) => {
-    if (first === 'usted') return 'sina';
-    if (first === 'ustedes') return 'sina mute li';
-    return subjectText[person ?? forms.indexOf(verb)];
-  };
   const negate = negative ? ' ala' : '';
   const object = (text, allowed) => objects.find(([word, names]) =>
     (allowed === null || allowed.includes(word)) && names.split('|').includes(text))?.[0];
-  const finish = (forms, predicate, target) => `${subject(forms)} ${predicate}${target ? ` e ${target}` : ''}.`;
+  const finish = (forms, predicate, target) => [person ?? forms.indexOf(verb), `${predicate}${target ? ` e ${target}` : ''}`];
   const tail = rest.join(' ');
-  const copula = copulas.find(matches);
+  const copula = tense === 0 && copulas.find(matches);
   if (copula && states.has(tail) && tail.endsWith('s') === ((person ?? copula.indexOf(verb)) >= 3)) {
     return finish(copula, states.get(tail) + negate);
   }
-  const wants = matches(desire);
-  const wantedObject = wants && object(tail, null);
-  if (wantedObject) return finish(desire, 'wile' + negate, wantedObject);
+  const wantedObject = matches(desire[tense]) && object(tail, null);
+  if (wantedObject) return finish(desire[tense], 'wile' + negate, wantedObject);
+  // A present-tense wish can place the action of its infinitive tomorrow.
+  const wants = matches(desire[tense]) ? desire[tense] : tense === 2 && matches(desire[0]) && desire[0];
   const targetText = wants ? rest.slice(1).join(' ') : tail;
-  for (const [predicate, infinitive, conjugation, allowed, optional] of verbs) {
-    const forms = wants ? desire : conjugation.split(' ');
+  for (const [predicate, infinitive, allowed, optional, conjugation] of verbs) {
+    const forms = wants || conjugation[tense];
     if (wants ? infinitive !== rest[0] : !matches(forms)) continue;
     const target = object(targetText, allowed);
     if (target || (!targetText && optional)) {
@@ -207,4 +199,30 @@ export function translate(text) {
     }
   }
   return null;
+}
+
+export function translate(text) {
+  const source = text.normalize('NFC').toLowerCase().trim().replace(/\s+/gu, ' ');
+  if (!/^(?:¿?[\p{L} ]+\?|¡[\p{L} ]+!|[\p{L} ]+[.!]?)$/u.test(source)) return null;
+  const question = source.endsWith('?');
+  const sentence = source.replace(/^[¡¿]|[.!?]$/gu, '').trim();
+  if (!question && phrases.has(sentence)) return phrases.get(sentence);
+
+  const tokens = sentence.split(' ');
+  const day = days.has(tokens[0]) ? tokens.shift() : days.has(tokens.at(-1)) ? tokens.pop() : undefined;
+  const [tense, time] = days.get(day) ?? [0, null];
+  const first = tokens[0];
+  let person = subjects.get(first);
+  if (person !== undefined) tokens.shift();
+
+  const predicates = [];
+  for (const clause of tokens.join(' ').split(' y ')) {
+    const parsed = parsePredicate(clause.split(' '), person, tense);
+    if (!parsed) return null;
+    person = parsed[0];
+    predicates.push(parsed[1]);
+  }
+  const subject = first === 'usted' ? 'sina' : first === 'ustedes' ? 'sina mute li' : subjectText[person];
+  const context = time ? `tenpo suno ${time} la ` : '';
+  return `${context}${subject} ${predicates.join(' li ')}${question ? ' anu seme?' : '.'}`;
 }
