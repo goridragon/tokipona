@@ -1,0 +1,8 @@
+export const metadata = {
+  title: "toki pona · Aprendé en español",
+  description: "Traducí frases simples, consultá 120 palabras y escribí en toki pona.",
+};
+
+export default function Layout({ children }) {
+  return <html lang="es"><body>{children}</body></html>;
+}
